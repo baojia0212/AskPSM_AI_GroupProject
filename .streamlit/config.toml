@@ -1,0 +1,12 @@
+[theme]
+primaryColor = "#0F5C6E"              # Deep teal (buttons, active tabs, links)
+backgroundColor = "#FFFFFF"           # Clean white main canvas
+secondaryBackgroundColor = "#F4F7F9"  # Soft cool grey (sidebar, cards, inputs)
+textColor = "#1E293B"                 # Dark slate for comfortable reading
+font = "sans serif"
+
+[client]
+toolbarMode = "developer"               # Hides extra developer icons for a cleaner look
+
+[server]
+maxUploadSize = 10
