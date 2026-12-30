@@ -8,7 +8,7 @@ structure, fees, the dean, lecturers, academic advisors, facilities and getting
 around campus. Students can ask in **English or Bahasa Melayu** and get replies in
 the same language.
 
-**Live app:** <your Streamlit URL>
+**Live app:** https://ask-psm-chatbot.streamlit.app/
 
 ## Features
 - **Home dashboard**: faculty introduction, vision and mission, programmes, leadership,
