@@ -50,7 +50,7 @@
         "ms": "Sarjana Sains (Matematik Industri) secara Mod Campuran"
       },
       "level": "Master / PhD",
-      "duration": "1 - 3 years",
+      "duration": "1.5 - 2 years",
       "description": {
         "en": "A mixed-mode postgraduate programme combining coursework and a research dissertation in applied and industrial mathematics.",
         "ms": "Program pascasiswazah mod campuran yang menggabungkan kerja kursus dan disertasi penyelidikan dalam bidang matematik gunaan dan industri."
@@ -75,18 +75,23 @@
       "url": "https://kalam.umpsa.edu.my"
     },
     {
-      "title": "UMPSA Student Portal (E-Community)",
-      "description": "Course registration, exam results, financial ledger, and academic records.",
-      "url": "https://ecomm.ump.edu.my/"
-    },
-    {
       "title": "MyGading",
-      "description": "Student E-Community services, hostel (residential college) information, outing/overnight applications, and student welfare.",
+      "description": "Main UMPSA student portal — exam results, academic records, hostel (residential college) services, and student welfare.",
       "url": "https://gading.ump.edu.my/ump/r/student/sppa-portal/login-page"
     },
     {
+      "title": "Open Registration",
+      "description": "Register, add, or drop courses each semester via UMPSA's Open Registration portal.",
+      "url": "https://or.ump.edu.my/or/index.jsp"
+    },
+    {
+      "title": "PSM Official (Instagram)",
+      "description": "Official Instagram of the Centre for Mathematical Sciences (PSM) — faculty announcements, news, and highlights.",
+      "url": "https://www.instagram.com/psmumpsa/"
+    },
+    {
       "title": "Mathelites Club (Instagram)",
-      "description": "Official student club of PSM — stay updated on faculty events, workshops, and student activities.",
+      "description": "Official student club of PSM, stay updated on club events, workshops, and student activities.",
       "url": "https://www.instagram.com/mathelitespsm/"
     }
   ]

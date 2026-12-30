@@ -166,7 +166,12 @@
         "ijazah sarjana muda",
         "pengajian siswazah",
         "ada course apa je",
-        "jurusan kat psm"
+        "jurusan kat psm",
+        "dual degree programme",
+        "hebei university dual degree",
+        "master of science industrial mathematics",
+        "program dual ijazah",
+        "sarjana sains matematik industri"
       ],
       "responses": {
         "en": [
@@ -321,10 +326,10 @@
       ],
       "responses": {
         "en": [
-          "Every student is assigned an Academic Advisor (PA) in their first semester. Check your assigned advisor in the UMPSA Student Portal (e-Community). Your PA helps with course registration, academic guidance, and study plans. Ask me 'who are the lecturers' to view their emails."
+          "Every student is assigned an Academic Advisor (PA) in their first semester. Check your assigned advisor in MyGading → My Course Result . Your PA helps with course registration, academic guidance, and study plans. Ask me 'who are the lecturers' to view their emails."
         ],
         "ms": [
-          "Setiap pelajar diberikan Penasihat Akademik (PA) pada semester pertama. Semak nama PA anda di Portal Pelajar UMPSA (e-Community). PA membantu pendaftaran kursus, bimbingan akademik dan pelan pengajian. Tanya 'siapa pensyarah di fakulti' untuk melihat e-mel mereka."
+          "Setiap pelajar diberikan Penasihat Akademik (PA) pada semester pertama. Semak nama PA anda di MyGading → My Course Result. PA membantu pendaftaran kursus, bimbingan akademik dan pelan pengajian. Tanya 'siapa pensyarah di fakulti' untuk melihat e-mel mereka."
         ]
       },
       "use_documents": false
@@ -364,19 +369,13 @@
         "how to go kuantan by pink bus",
         "pink bus",
         "bas my kuantan",
-        "bas my c10",
         "c10 bus",
         "how to take bus from ump to kuantan",
         "how to take bus from ump to taman tas",
         "bus from ump to taman tas",
-        "how to go to taman tas by bus",
         "how to go out of campus",
-        "how to get to the city",
         "what time is the last bus to town",
-        "grab or taxi",
-        "where to wait for c10 bus to kuantan",
         "where to wait for bus to kuantan",
-        "where to wait for bus to town",
         "where to wait for pink bus",
         "kk3 bus stop",
         "kk4 bus stop",
@@ -404,13 +403,6 @@
    {
       "tag": "balik_kampung_bus",
       "patterns": [
-        "how to go home by bus",
-        "where to wait for express bus",
-        "interstate bus pickup point",
-        "nak balik kampung naik bas kat mana",
-        "tempat tunggu bas ekspres",
-        "bas balik kampung ambil di mana",
-
         "how to go back johor by bus",
         "how johorean back home by bus",
         "where to wait bus for johor",
@@ -423,7 +415,7 @@
         "la holidays tunggu kat mana",
 
         "bus to kl from ump",
-        "bus to kuala lumpur",
+        "bus to selangor",
         "bus to tbs from ump",
         "bus to melaka",
         "bus to negeri sembilan",
@@ -468,11 +460,14 @@
         "when is the library open",
         "library operating hours",
         "where can I study",
+        "is the library open on weekends",
+        "library hours during exam week",
         "perpustakaan",
         "perpustakaan kat mana",
         "perpustakaan buka pukul berapa",
         "waktu operasi perpustakaan",
-        "di mana perpustakaan"
+        "di mana perpustakaan",
+        "perpustakaan buka hujung minggu ke"
       ],
       "responses": {
         "en": [
@@ -517,6 +512,8 @@
         "campus wifi",
         "wifi password",
         "eduroam",
+        "student wifi login",
+        "cara login wifi umpsa",
         "myumpsa wifi",
         "macam mana nak sambung wifi",
         "cara sambung wifi"
@@ -538,10 +535,13 @@
         "where to eat",
         "where is the cafe",
         "food on campus",
-        "kafeteria",
+        "payung putih",
+        "where is payung putih",
         "kafe kat mana",
         "nak makan kat mana",
-        "tempat makan"
+        "tempat makan",
+        "kafe payung putih kat mana",
+        "lokasi kafeteria"
       ],
       "responses": {
         "en": [
@@ -558,8 +558,12 @@
       "patterns": [
         "prayer room",
         "where is the surau",
+        "where is the masjid",
+        "masjid location",
         "surau",
+        "masjid",
         "di mana surau",
+        "mana masjid",
         "surau kat mana",
         "tempat solat"
       ],
@@ -596,10 +600,10 @@
       ],
       "responses": {
         "en": [
-          "For Session 2026/2027:\n- **New Bachelor Degree Registration:** 19 Sep 2026 (Orientation: 19 – 23 Sep 2026)\n- **Online Course Registration (Senior & Diploma):** 26 Sep 2026 via the UMPSA Student Portal (e-Community)\n- **Direct Entry (Sem 2):** 19 Feb 2027 (Orientation: 19 – 20 Feb 2027)"
+          "For Session 2026/2027:\n- **New Bachelor Degree Registration:** 19 Sep 2026 (Orientation: 19 – 23 Sep 2026)\n- **Online Course Registration (Senior & Diploma):** 26 Sep 2026 via [Open Registration](https://or.ump.edu.my/or/index.jsp)\n- **Direct Entry (Sem 2):** 19 Feb 2027 (Orientation: 19 – 20 Feb 2027)"
         ],
         "ms": [
-          "Bagi Sesi 2026/2027:\n- **Pendaftaran Pelajar Baharu Ijazah Sarjana Muda:** 19 Sep 2026 (Minggu Suai Kenal: 19 – 23 Sep 2026)\n- **Pendaftaran Kursus Dalam Talian (Pelajar Senior & Diploma):** 26 Sep 2026 melalui Portal Pelajar UMPSA (e-Community)\n- **Kemasukan Terus (Sem 2):** 19 Feb 2027 (Minggu Suai Kenal: 19 – 20 Feb 2027)"
+          "Bagi Sesi 2026/2027:\n- **Pendaftaran Pelajar Baharu Ijazah Sarjana Muda:** 19 Sep 2026 (Minggu Suai Kenal: 19 – 23 Sep 2026)\n- **Pendaftaran Kursus Dalam Talian (Pelajar Senior & Diploma):** 26 Sep 2026 melalui Portal [Open Registration](https://or.ump.edu.my/or/index.jsp)\n- **Kemasukan Terus (Sem 2):** 19 Feb 2027 (Minggu Suai Kenal: 19 – 20 Feb 2027)"
         ]
       },
       "use_documents": true
@@ -615,7 +619,7 @@
         "where is the general office",
         "faculty phone number",
         "office hotline",
-        "alamat emel fakulti",
+         "alamat emel fakulti",
         "cara hubungi pejabat psm",
         "lokasi pejabat pentadbiran",
         "no tel pejabat",
@@ -625,10 +629,10 @@
       ],
       "responses": {
         "en": [
-          "Centre for Mathematical Sciences (PSM), UMPSA Gambang Campus:\n- **Phone:** +609-431 5049\n- **Website:** psm.umpsa.edu.my\n- **Social Media:** @psmumpsa (Instagram / TikTok / Facebook)"
+          "Centre for Mathematical Sciences (PSM), UMPSA Gambang Campus:\n- **Phone:** +609-431 5049\n- **Email:** psm@umpsa.edu.my\n- **Office Hours:** Monday – Friday, 8:00 AM – 5:00 PM\n- **Website:** psm.umpsa.edu.my\n- **Social Media:** @psmumpsa (Instagram / TikTok / Facebook)"
         ],
         "ms": [
-          "Pusat Sains Matematik (PSM), UMPSA Kampus Gambang:\n- **Telefon:** +609-431 5049\n- **Laman Web:** psm.umpsa.edu.my\n- **Media Sosial:** @psmumpsa (Instagram / TikTok / Facebook)"
+          "Pusat Sains Matematik (PSM), UMPSA Kampus Gambang:\n- **Telefon:** +609-431 5049\n- **E-mel:** psm@umpsa.edu.my\n- **Waktu Pejabat:** Isnin – Jumaat, 8:00 PG – 5:00 PTG\n- **Laman Web:** psm.umpsa.edu.my\n- **Media Sosial:** @psmumpsa (Instagram / TikTok / Facebook)"
         ]
       },
       "use_documents": false
