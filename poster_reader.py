@@ -4,11 +4,7 @@ Poster / PDF reader using Google Gemini (multimodal LLM).
 Students upload an event poster (image) or programme PDF. The model:
   1. extracts key details into a fixed JSON structure (information extraction)
   2. answers follow-up questions grounded ONLY in the uploaded file (guardrail)
-
-Set the API key in .streamlit/secrets.toml or as an environment variable:
-    GEMINI_API_KEY = "your-key"
-Optionally pin a model:
-    GEMINI_MODEL = "gemini-x.y-flash"
+  
 """
 
 import json

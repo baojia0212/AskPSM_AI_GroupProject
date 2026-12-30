@@ -145,7 +145,7 @@ def evaluate_models(df, n_splits=5):
 
 # ------------------------------------------------------------- chatbot
 class FacultyBot:
-    def __init__(self, model_name="Logistic Regression",
+    def __init__(self, model_name="Linear SVM",
                  threshold=CONFIDENCE_THRESHOLD):
         self.data = load_intents()
         self.lecturers = load_lecturers()

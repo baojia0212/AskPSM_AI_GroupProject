@@ -1,8 +1,6 @@
 """
 Retrieval-Augmented Generation (RAG) over the faculty's official PDFs.
 
-Drop PDFs (course structure, fee schedule, handbook...) into data/documents/.
-
 1. Indexing   - every PDF page's text is extracted with pypdf and indexed with
                 TF-IDF (word + character n-grams).
 2. Retrieval  - the question is expanded with a BM<->EN glossary, then the most
@@ -88,7 +86,7 @@ class DocumentLibrary:
         """Return the k most similar pages as (doc, page, score)."""
         if self.vectorizer is None:
             return []
-        q = self.vectorizer.transform([expand_query(question).lower()])
+        q = self.vectorizer.transform([expand_query(question).lower()]) #transform to lowercase
         scores = cosine_similarity(q, self.matrix)[0]
         best = scores.argsort()[::-1][:k]
         return [(self.pages[i]["doc"], self.pages[i]["page"], float(scores[i]))
