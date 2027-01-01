@@ -1,9 +1,9 @@
 # 🎓 PSM Smart Hub
 
 **A Bilingual AI-Powered Faculty Information and Student Support System**
-Centre for Mathematical Sciences (PSM), UMPSA · BSD3513 Introduction to Artificial Intelligence
+Centre for Mathematical Sciences (PSM), UMPSA 
 
-PSM Smart Hub helps new students learn about the faculty: programmes, course
+AskPSM helps new students learn about the faculty: programmes, course
 structure, fees, the dean, lecturers, academic advisors, facilities and getting
 around campus. Students can ask in **English or Bahasa Melayu** and get replies in
 the same language.
