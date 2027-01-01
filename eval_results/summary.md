@@ -2,33 +2,33 @@
 
 ## Data
 
-327 phrases, 21 intents (min 6 [surau], max 40 [balik_kampung_bus] per intent).
+332 phrases, 21 intents (min 10 [wifi], max 34 [balik_kampung_bus] per intent).
 
 ## 1. Model selection (no leakage)
 
-Held-out test: 82 phrases (25%). Cross-validation: 5-fold x 3 repeats on the other 245 phrases only.
+Held-out test: 83 phrases (25%). Cross-validation: 5-fold x 3 repeats on the other 249 phrases only.
 
 | model | cv_accuracy | cv_accuracy_std | cv_f1_macro | cv_f1_macro_std |
 |---|---|---|---|---|
-| Logistic Regression (balanced) | 0.744 | 0.063 | 0.706 | 0.066 |
-| Logistic Regression | 0.736 | 0.058 | 0.697 | 0.063 |
-| Linear SVM (balanced) | 0.733 | 0.060 | 0.694 | 0.067 |
-| Linear SVM | 0.733 | 0.060 | 0.694 | 0.067 |
-| Naive Bayes | 0.684 | 0.065 | 0.621 | 0.062 |
-| k-Nearest Neighbours | 0.630 | 0.057 | 0.562 | 0.076 |
+| Linear SVM (balanced) | 0.745 | 0.067 | 0.715 | 0.080 |
+| Linear SVM | 0.743 | 0.068 | 0.714 | 0.079 |
+| Logistic Regression (balanced) | 0.733 | 0.062 | 0.696 | 0.077 |
+| Logistic Regression | 0.728 | 0.062 | 0.689 | 0.079 |
+| Naive Bayes | 0.681 | 0.059 | 0.633 | 0.073 |
+| k-Nearest Neighbours | 0.642 | 0.063 | 0.583 | 0.072 |
 
-Selected model: **Logistic Regression (balanced)**. Held-out accuracy **69.5%** (95% bootstrap CI 59.8% to 79.3%), macro F1 0.666, 25 misclassified (see 1_misclassified.csv).
+Selected model: **Linear SVM (balanced)**. Held-out accuracy **77.1%** (95% bootstrap CI 67.5% to 85.5%), macro F1 0.766, 19 misclassified (see 1_misclassified.csv).
 
-Caution: these intents have fewer than 3 test phrases, so their scores are unreliable: wifi, cafeteria, surau. Prefer the cross-validation figures.
+Caution: these intents have fewer than 3 test phrases, so their scores are unreliable: surau. Prefer the cross-validation figures.
 
-Note: 'Logistic Regression (balanced)' is defined only in evaluate.py. Add it to candidate_models() in chatbot.py before using it in the app.
+Note: 'Linear SVM (balanced)' is defined only in evaluate.py. Add it to candidate_models() in chatbot.py before using it in the app.
 
 ## 2. Independent test set
 
 31 in-scope and 12 out-of-scope questions from test_questions.csv.
 
-- Classifier-only accuracy on in-scope questions (ignoring the threshold): **93.5%**
-- At the current threshold 0.45: answered correctly 80.6%, answered wrongly 3.2%, rejected 16.1%; out-of-scope rejected **91.7%**
+- Classifier-only accuracy on in-scope questions (ignoring the threshold): **96.8%**
+- At the current threshold 0.45: answered correctly 87.1%, answered wrongly 0.0%, rejected 12.9%; out-of-scope rejected **83.3%**
 - Threshold with the best balance: **0.30**
 
 Caution: fewer than 15 out-of-scope questions, so the rejection rate is only a rough estimate.
@@ -37,24 +37,24 @@ Note: a rejected in-scope question is not always a failure, because the app then
 
 | threshold | answered_correctly | answered_wrongly | in_scope_rejected | oos_rejected |
 |---|---|---|---|---|
-| 0.05 | 0.94 | 0.06 | 0.00 | 0.00 |
-| 0.10 | 0.94 | 0.06 | 0.00 | 0.00 |
-| 0.15 | 0.94 | 0.06 | 0.00 | 0.25 |
-| 0.20 | 0.94 | 0.06 | 0.00 | 0.33 |
-| 0.25 | 0.94 | 0.06 | 0.00 | 0.75 |
-| 0.30 | 0.94 | 0.06 | 0.00 | 0.92 |
-| 0.35 | 0.90 | 0.06 | 0.03 | 0.92 |
-| 0.40 | 0.87 | 0.06 | 0.06 | 0.92 |
-| 0.45 | 0.81 | 0.03 | 0.16 | 0.92 |
-| 0.50 | 0.74 | 0.00 | 0.26 | 0.92 |
-| 0.55 | 0.71 | 0.00 | 0.29 | 0.92 |
-| 0.60 | 0.68 | 0.00 | 0.32 | 0.92 |
-| 0.65 | 0.68 | 0.00 | 0.32 | 0.92 |
-| 0.70 | 0.55 | 0.00 | 0.45 | 1.00 |
-| 0.75 | 0.45 | 0.00 | 0.55 | 1.00 |
-| 0.80 | 0.35 | 0.00 | 0.65 | 1.00 |
-| 0.85 | 0.19 | 0.00 | 0.81 | 1.00 |
-| 0.90 | 0.10 | 0.00 | 0.90 | 1.00 |
+| 0.05 | 0.97 | 0.03 | 0.00 | 0.00 |
+| 0.10 | 0.97 | 0.03 | 0.00 | 0.00 |
+| 0.15 | 0.97 | 0.03 | 0.00 | 0.00 |
+| 0.20 | 0.97 | 0.03 | 0.00 | 0.42 |
+| 0.25 | 0.97 | 0.03 | 0.00 | 0.58 |
+| 0.30 | 0.97 | 0.03 | 0.00 | 0.75 |
+| 0.35 | 0.94 | 0.03 | 0.03 | 0.75 |
+| 0.40 | 0.90 | 0.00 | 0.10 | 0.75 |
+| 0.45 | 0.87 | 0.00 | 0.13 | 0.83 |
+| 0.50 | 0.77 | 0.00 | 0.23 | 0.92 |
+| 0.55 | 0.65 | 0.00 | 0.35 | 1.00 |
+| 0.60 | 0.48 | 0.00 | 0.52 | 1.00 |
+| 0.65 | 0.29 | 0.00 | 0.71 | 1.00 |
+| 0.70 | 0.19 | 0.00 | 0.81 | 1.00 |
+| 0.75 | 0.06 | 0.00 | 0.94 | 1.00 |
+| 0.80 | 0.00 | 0.00 | 1.00 | 1.00 |
+| 0.85 | 0.00 | 0.00 | 1.00 | 1.00 |
+| 0.90 | 0.00 | 0.00 | 1.00 | 1.00 |
 | 0.95 | 0.00 | 0.00 | 1.00 | 1.00 |
 
 ## 3. RAG retrieval
