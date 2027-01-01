@@ -1,80 +1,104 @@
-# 🎓 PSM Smart Hub
+# 🎓 AskPSM (PSM Smart Hub)
 
-**A Bilingual AI-Powered Faculty Information and Student Support System**
-Centre for Mathematical Sciences (PSM), UMPSA 
-
-AskPSM helps new students learn about the faculty: programmes, course
-structure, fees, the dean, lecturers, academic advisors, facilities and getting
-around campus. Students can ask in **English or Bahasa Melayu** and get replies in
-the same language.
+**A knowledge-driven, bilingual AI chatbot for faculty information retrieval**
+Centre for Mathematical Sciences (PSM), UMPSA · BSD3513 Introduction to Artificial Intelligence
 
 **Live app:** https://ask-psm-chatbot.streamlit.app/
 
-## Features
-- **Home dashboard**: faculty introduction, vision and mission, programmes, leadership,
-  lecturers' expertise chart, location map and downloadable official documents.
-- **AI assistant**: bilingual chatbot that answers from written answers and from
-  the faculty's official PDFs, with page citations.
-- **Poster reader**: upload an event poster or PDF, get its key details, add it
-  to your calendar and ask follow-up questions.
-- **How the AI works**: model comparison, evaluation results and a live demo of
-  every pipeline step.
+AskPSM helps new students find information about programmes, course structure, fees,
+the academic calendar, lecturers, campus facilities and transport, in **English or Bahasa Melayu**.
 
-## AI techniques
-| Step | Technique |
+## Screenshots
+
+![Home page](screenshots/home.png)
+![Answer in Bahasa Melayu](screenshots/chat_bm.png)
+![Poster reader](screenshots/poster.png)
+
+## Features
+
+The app has five pages:
+
+| Page | What it does |
 |---|---|
-| Language detection | Rule-based classifier using Malay word frequencies |
-| Topic understanding | Intent classification: TF-IDF (word + character n-grams) with the best of Logistic Regression, Linear SVM, Naive Bayes and k-NN (5-fold CV) |
-| Answers from PDFs | Retrieval-augmented generation: TF-IDF page retrieval with BM↔EN query expansion, then Gemini answers from the retrieved pages only |
-| Lecturer search | Fuzzy string matching on names and expertise |
-| Poster reader | Multimodal LLM information extraction into a fixed JSON schema |
-| Guardrails | Confidence threshold, retrieval similarity threshold, NOT_FOUND fallback, file-grounded answers |
+| Home | Faculty introduction, programmes, leadership, lecturer expertise chart, map and official documents |
+| AI Assistant | Answers questions from prepared replies or from official PDFs with page citations |
+| Ask about a poster | Extracts event details from an image or PDF, creates a calendar file and answers follow-up questions |
+| Quick Links | Links to university portals and faculty social media |
+| How the AI works | Model comparison, test results and a live demonstration |
+
+## How it works
+
+1. The system detects whether the question is in English or Malay.
+2. A Linear SVM classifies it into one of 21 topics using TF-IDF (word and character n-grams).
+3. For document topics, or when confidence is below 0.45, TF-IDF and cosine similarity find relevant PDF pages.
+4. Google Gemini answers from those pages and cites them.
+5. If no document answer is available, the app gives a prepared reply or a fallback message.
+
+## Results
+
+| Measure | Result |
+|---|---|
+| Training data | 332 phrases, 21 intents |
+| Cross-validation (249 development phrases) | 74.3% accuracy, 0.714 macro F1 |
+| Held-out test (83 phrases) | 77.1% accuracy, 0.77 macro F1 |
+| Document retrieval (17 answerable questions) | Hit@1 88%, Hit@2 100% |
+| Out-of-scope rejection (12 questions) | 83.3% |
+
+**Limitations:** the dataset and document collection are small, some phrases are duplicated,
+the quality of generated answers was not formally evaluated, and the poster reader was
+checked on one poster only.
 
 ## Project structure
-```
-app.py                  Streamlit app (4 pages)
-chatbot.py              Intent classifier, evaluation, lecturer search
-language.py             Language detection, BM/EN interface text, glossary
-doc_rag.py              PDF indexing, retrieval and grounded answering
-poster_reader.py        Gemini poster/PDF extraction and Q&A
-train.py                Chatbot evaluation, saves charts to reports/
-data/faculty_profile.json   Home page content (bilingual)
-data/intents.json       Topics, training phrases, written answers (EN + BM)
-data/lecturers.csv      Lecturer directory
-data/documents/         Official PDFs (course structure, fees, handbook...)
-evaluation/             Poster test set + evaluate_posters.py
-```
 
-## Adding your faculty's information
-| What | Where |
-|---|---|
-| Home page text, programmes, leadership, map location | `data/faculty_profile.json` |
-| Course structure, fee schedule, handbook | PDFs in `data/documents/` |
-| Short answers (dean, buses, facilities, contact) | `responses.en` / `responses.ms` in `data/intents.json` |
-| Lecturers | `data/lecturers.csv` |
-
-Topics marked `"use_documents": true` in `intents.json` are answered from the PDFs
-first. If the PDFs don't cover a question, the written answer is used.
-Restart the app after changing data files.
+```
+app.py               Streamlit application
+chatbot.py           Intent classifier and lecturer search
+language.py          Language detection, interface text and glossary
+doc_rag.py           PDF indexing, retrieval and answering
+poster_reader.py     Gemini poster/PDF extraction and Q&A
+evaluate.py          Full evaluation (saves to eval_results/)
+train.py             Model comparison charts (saves to reports/)
+data/                Intents, faculty profile, lecturers, test sets, documents, images
+evaluation/          Poster reader evaluation script
+requirements.txt     Python libraries
+```
 
 ## Run locally
+
 ```bash
+git clone https://github.com/baojia0212/AskPSM_AI_GroupProject.git
+cd AskPSM_AI_GroupProject
 python -m venv venv
-venv\Scripts\activate            # Mac: source venv/bin/activate
+venv\Scripts\activate          # Mac/Linux: source venv/bin/activate
 pip install -r requirements.txt
-copy .streamlit\secrets.toml.example .streamlit\secrets.toml   # then paste your key
-python train.py
+```
+
+Create `.streamlit/secrets.toml` and add your key from https://aistudio.google.com:
+
+```toml
+GEMINI_API_KEY = "your-key-here"
+```
+
+Then start the app:
+
+```bash
 streamlit run app.py
 ```
-Get a free Gemini API key at https://aistudio.google.com. Without a key the app
-still runs, but PDF answers and the poster reader are disabled.
-`secrets.toml` is in `.gitignore`, so never commit your key.
 
-## Evaluate the poster reader
-Put real posters in `evaluation/posters/`, fill in `evaluation/poster_ground_truth.csv`,
-then run `python evaluation/evaluate_posters.py`.
+Without a key, document answers and the poster reader are disabled. Never commit your key.
 
-## Deploy
-Push to GitHub, then on https://share.streamlit.io create an app from the repo
-with `app.py`. Under **Advanced settings**, choose Python 3.12 and add
-`GEMINI_API_KEY = "your-key"` to **Secrets**.
+## Evaluation
+
+```bash
+python evaluate.py
+python train.py
+```
+
+## Team: CTRL + AI
+
+- Noor Amanina bt Mustafar@Mustafa
+- Farah Aliya bt Zulkefli
+- Huang Bao Jia
+- Loh Xiang Yi
+
+Lecturer: Dr. Ku Muhammad Na'im Ku Khalif
