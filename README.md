@@ -8,12 +8,6 @@ Centre for Mathematical Sciences (PSM), UMPSA · BSD3513 Introduction to Artific
 AskPSM helps new students find information about programmes, course structure, fees,
 the academic calendar, lecturers, campus facilities and transport, in **English or Bahasa Melayu**.
 
-## Screenshots
-
-![Home page](screenshots/home.png)
-![Answer in Bahasa Melayu](screenshots/chat_bm.png)
-![Poster reader](screenshots/poster.png)
-
 ## Features
 
 The app has five pages:
@@ -93,12 +87,3 @@ Without a key, document answers and the poster reader are disabled. Never commit
 python evaluate.py
 python train.py
 ```
-
-## Team: CTRL + AI
-
-- Noor Amanina bt Mustafar@Mustafa
-- Farah Aliya bt Zulkefli
-- Huang Bao Jia
-- Loh Xiang Yi
-
-Lecturer: Dr. Ku Muhammad Na'im Ku Khalif
