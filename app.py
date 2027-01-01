@@ -104,6 +104,7 @@ st.markdown("""
     }
 </style>
 """, unsafe_allow_html=True)
+
 def page_header(eyebrow: str, title: str, subtitle: str = ""):
     sub_html = (
         f'<p style="margin:0.4rem 0 0 0; font-size:0.98rem; color:#475569;">{subtitle}</p>'
@@ -143,10 +144,14 @@ def img_to_base64(path: str) -> str:
     return base64.b64encode(p.read_bytes()).decode("utf-8")    
 
 # ------------------------------------------------------------- loaders
-@st.cache_resource(show_spinner="Training the chatbot…")
-def get_results_and_bot():
-    results = evaluate_models(build_dataset(load_intents()))
-    return results, FacultyBot(results["best_model"])
+@st.cache_resource(show_spinner="Loading chatbot…")
+def get_bot():
+    return FacultyBot("Linear SVM")
+
+
+@st.cache_data(show_spinner="Running model evaluation…")
+def get_results():
+    return evaluate_models(build_dataset(load_intents()))
 
 
 @st.cache_data
@@ -167,7 +172,7 @@ def get_reader(key):
         return None
 
 
-results, bot = get_results_and_bot()
+bot = get_bot()
 profile = load_profile()
 library = get_library()
 api_key = get_api_key(st.secrets)
@@ -502,6 +507,8 @@ else:
         else "See how intent classification, document search (RAG), and Gemini work together."
     )
     page_header("AskPSM", T["nav_ai"], ai_sub)
+
+    results = get_results()
 
     steps = (
         [
