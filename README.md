@@ -1,4 +1,4 @@
-# 🎓 AskPSM (PSM Smart Hub)
+# 🎓 AskPSM 
 
 **A knowledge-driven, bilingual AI chatbot for faculty information retrieval**
 Centre for Mathematical Sciences (PSM), UMPSA · BSD3513 Introduction to Artificial Intelligence
